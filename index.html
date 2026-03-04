@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Full-Stack Engineering | Smart Home R&D Team</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&family=Inter:wght@300;400;700;900&display=swap');
+        body { font-family: 'Inter', sans-serif; scroll-behavior: smooth; }
+        .mono { font-family: 'JetBrains Mono', monospace; }
+        .section-number { opacity: 0.05; font-size: 10rem; position: absolute; right: 2rem; top: 0; font-weight: 900; pointer-events: none; }
+
+        .bg-grid {
+            background-image: radial-gradient(#cbd5e1 1px, transparent 1px);
+            background-size: 30px 30px;
+        }
+        .hero-bg {
+            background: linear-gradient(rgba(255,255,255,0.85), rgba(255,255,255,0.85)),
+                        url('https://images.unsplash.com/photo-1558002038-1055907df827?q=80&w=2070&auto=format&fit=crop');
+            background-size: cover; background-position: center;
+        }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.4);
+        }
+        .status-dot { width: 8px; height: 8px; border-radius: 50%; display: inline-block; margin-right: 6px; }
+        .dot-online { background: #22c55e; box-shadow: 0 0 8px #22c55e; }
+    </style>
+</head>
+<body class="bg-white text-slate-900 leading-tight">
+
+    <nav class="fixed w-full z-50 bg-white/90 backdrop-blur-md border-b border-slate-100 px-6 py-4">
+        <div class="max-w-7xl mx-auto flex justify-between items-center">
+            <div class="text-xl font-black tracking-tighter italic uppercase flex items-center gap-2">
+                <i class="fa-solid fa-house-laptop text-blue-600"></i>
+                Core_Eng<span class="text-blue-600">.</span>Lab
+            </div>
+            <div class="hidden lg:flex space-x-8 text-xs font-bold uppercase tracking-widest text-slate-500">
+                <a href="#hardware" class="hover:text-blue-600 transition">Hardware</a>
+                <a href="#embedded" class="hover:text-blue-600 transition">Embedded</a>
+                <a href="#linux" class="hover:text-blue-600 transition">Linux</a>
+                <a href="#software" class="hover:text-blue-600 transition">Software</a>
+                <a href="#uiux" class="hover:text-blue-600 transition">UI/UX</a>
+                <a href="#qa" class="hover:text-blue-600 transition">QA/Testing</a>
+            </div>
+        </div>
+    </nav>
+
+    <header class="pt-40 pb-24 px-6 hero-bg relative overflow-hidden">
+        <div class="max-w-7xl mx-auto relative z-10 grid lg:grid-cols-2 gap-12 items-center">
+            <div>
+                <span class="text-blue-600 font-bold mono text-sm mb-4 block tracking-widest flex items-center gap-2">
+                    <span class="w-8 h-[1px] bg-blue-600"></span> SMART HOME SYSTEMS R&D
+                </span>
+                <h1 class="text-5xl md:text-7xl font-black mb-8 tracking-tighter uppercase leading-none text-slate-900">We build the <br>Future of <span class="text-blue-600">Automation.</span></h1>
+                <p class="text-xl text-slate-600 mb-10 leading-relaxed font-light max-w-3xl">
+                    A full-stack engineering team delivering end-to-end solutions for Smart Home brands. From DIN-rail controllers and firmware to mobile ecosystems and automated testing stands.
+                </p>
+                <div class="flex flex-wrap gap-4 items-center">
+                    <a href="mailto:office@example.com" class="bg-slate-900 text-white px-10 py-4 font-bold rounded hover:bg-blue-600 transition shadow-xl uppercase tracking-widest text-sm">Contact Our Lead Engineer</a>
+                </div>
+            </div>
+
+            <div class="hidden lg:grid grid-cols-2 gap-4">
+                <div class="glass-card p-6 rounded-3xl shadow-xl">
+                    <div class="flex justify-between items-center mb-4">
+                        <i class="fa-solid fa-bolt text-yellow-500 text-2xl"></i>
+                        <span class="text-xs font-bold text-slate-400 uppercase tracking-widest font-mono">Energy</span>
+                    </div>
+                    <div class="text-3xl font-black text-slate-800">2.84 kW</div>
+                    <div class="mt-4 flex items-end gap-1 h-12">
+                        <div class="bg-blue-200 w-full h-1/2 rounded"></div>
+                        <div class="bg-blue-400 w-full h-3/4 rounded"></div>
+                        <div class="bg-blue-600 w-full h-full rounded"></div>
+                        <div class="bg-blue-500 w-full h-2/3 rounded"></div>
+                    </div>
+                </div>
+                <div class="glass-card p-6 rounded-3xl shadow-xl mt-12">
+                    <div class="flex justify-between items-center mb-4 font-mono text-xs">
+                        <span class="text-slate-800 font-bold tracking-widest uppercase">System Status</span>
+                        <span class="text-green-500 font-bold">● ONLINE</span>
+                    </div>
+                    <div class="space-y-3">
+                        <div class="flex justify-between text-xs border-b border-slate-100 pb-2"><span>CPU Temp:</span><span class="font-bold">42°C</span></div>
+                        <div class="flex justify-between text-xs border-b border-slate-100 pb-2"><span>MQTT Latency:</span><span class="font-bold">12ms</span></div>
+                        <div class="flex justify-between text-xs"><span>Uptime:</span><span class="font-bold">142h 12m</span></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <section id="hardware" class="py-24 border-t border-slate-100 relative bg-slate-50 overflow-hidden">
+        <div class="section-number">01</div>
+        <div class="max-w-7xl mx-auto px-6">
+            <h2 class="text-3xl font-black mb-12 uppercase italic underline decoration-blue-600 decoration-4 underline-offset-8">Hardware Design</h2>
+
+            <div class="w-full h-[400px] bg-slate-200 rounded-2xl mb-12 overflow-hidden border border-slate-300 shadow-2xl relative group">
+                <img src="https://images.unsplash.com/photo-1518770660439-4636190af475?q=80&w=2070&auto=format&fit=crop" class="w-full h-full object-cover" alt="PCB Hardware">
+                <div class="absolute inset-0 bg-blue-900/10 group-hover:bg-transparent transition-all"></div>
+                <div class="absolute bottom-6 right-6 glass-card px-4 py-2 rounded text-[10px] font-mono font-bold uppercase border-blue-200 text-blue-800">i3_controller_v4.2.pcb</div>
+            </div>
+
+            <div class="grid lg:grid-cols-2 gap-16">
+                <div class="space-y-6">
+                    <p class="text-lg text-slate-600 leading-relaxed font-light">
+                        We design high-reliability controllers for home automation. Our expertise covers the full cycle of electronics engineering:
+                    </p>
+                    <ul class="space-y-4">
+                        <li class="flex gap-3"><i class="fa-solid fa-microchip text-blue-600 mt-1"></i> <b>Multi-layer PCB Design:</b> High-speed routing, analog/digital separation, and power management.</li>
+                        <li class="flex gap-3"><i class="fa-solid fa-bolt text-blue-600 mt-1"></i> <b>Power Electronics:</b> Reliable AC/DC conversion, surge protection, and relay control circuits.</li>
+                        <li class="flex gap-3"><i class="fa-solid fa-industry text-blue-600 mt-1"></i> <b>Manufacturing Support:</b> BOM optimization, DFM (Design for Manufacturing), and assembly line preparation.</li>
+                    </ul>
+                </div>
+                <div class="bg-white p-8 rounded-xl border border-slate-200 font-mono text-sm shadow-sm relative overflow-hidden">
+                    <div class="absolute -right-4 -top-4 text-slate-100 text-6xl opacity-20"><i class="fa-solid fa-diagram-project"></i></div>
+                    <h4 class="font-bold mb-4 uppercase text-blue-600 flex items-center gap-2">
+                        <i class="fa-solid fa-network-wired"></i> // PHY INTERFACES:
+                    </h4>
+                    <div class="grid grid-cols-2 gap-4">
+                        <div class="p-3 bg-slate-50 border border-slate-100 rounded hover:border-blue-300 transition">CAN Bus / KNX</div>
+                        <div class="p-3 bg-slate-50 border border-slate-100 rounded hover:border-blue-300 transition">RS485 / Modbus</div>
+                        <div class="p-3 bg-slate-50 border border-slate-100 rounded hover:border-blue-300 transition">Ethernet / PoE</div>
+                        <div class="p-3 bg-slate-50 border border-slate-100 rounded hover:border-blue-300 transition">BLE / Zigbee</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="embedded" class="py-24 bg-slate-900 text-white relative">
+        <div class="section-number text-white opacity-5">02</div>
+        <div class="max-w-7xl mx-auto px-6">
+            <h2 class="text-3xl font-black mb-12 uppercase italic underline decoration-blue-500 decoration-4 underline-offset-8 flex items-center gap-4">
+                Embedded Systems <i class="fa-solid fa-gears text-blue-500 text-2xl"></i>
+            </h2>
+            <div class="grid lg:grid-cols-2 gap-16">
+                <div class="order-2 lg:order-1">
+                    <div class="bg-slate-800 p-6 rounded-lg font-mono text-xs text-blue-400 border border-slate-700 shadow-2xl">
+                        <p class="mb-2 text-slate-500">// Device-to-Cloud MQTT Logic</p>
+                        <p>void publish_state(int relay_id, bool status) {</p>
+                        <p class="pl-4">char msg[64];</p>
+                        <p class="pl-4">sprintf(msg, "{\"id\":%d, \"val\":%d}", relay_id, status);</p>
+                        <p class="pl-4 text-white">mqtt_publish("home/living_room/light", msg, QOS_1);</p>
+                        <p>}</p>
+                        <div class="mt-4 pt-4 border-t border-slate-700 text-green-400">
+                            > [SYSTEM]: Relay #4 switched ON
+                        </div>
+                    </div>
+                </div>
+                <div class="order-1 lg:order-2 space-y-6">
+                    <p class="text-lg text-slate-400 font-light italic">"Rock-solid code for 24/7 automation."</p>
+                    <ul class="space-y-6">
+                        <li class="flex gap-4">
+                            <span class="w-8 h-8 rounded bg-blue-600/20 flex items-center justify-center text-blue-400"><i class="fa-solid fa-microchip text-xs"></i></span>
+                            <div><b class="text-blue-400">RTOS Specialization:</b> Development on FreeRTOS, Zephyr, and Bare-metal for STM32, ESP32, and nRF series.</div>
+                        </li>
+                        <li class="flex gap-4">
+                            <span class="w-8 h-8 rounded bg-blue-600/20 flex items-center justify-center text-blue-400"><i class="fa-solid fa-lock text-xs"></i></span>
+                            <div><b class="text-blue-400">Security & OTA:</b> Encrypted firmware updates (Over-the-Air) and secure boot implementation.</div>
+                        </li>
+                        <li class="flex gap-4">
+                            <span class="w-8 h-8 rounded bg-blue-600/20 flex items-center justify-center text-blue-400"><i class="fa-solid fa-clock text-xs"></i></span>
+                            <div><b class="text-blue-400">Real-time Logic:</b> Ultra-fast response times for sensor-to-actuator automation scenarios.</div>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="linux" class="py-24 border-t border-slate-100 relative bg-white overflow-hidden">
+        <div class="section-number">03</div>
+        <div class="max-w-7xl mx-auto px-6">
+            <h2 class="text-3xl font-black mb-12 uppercase italic underline decoration-blue-600 decoration-4 underline-offset-8">Linux Development</h2>
+            <div class="grid md:grid-cols-3 gap-8">
+                <div class="p-8 bg-slate-50 border border-slate-200 shadow-sm rounded-xl hover:translate-y-[-5px] transition-all">
+                    <h3 class="font-black mb-4 flex items-center gap-2 uppercase tracking-tighter italic"><i class="fa-solid fa-terminal text-blue-600"></i> System Daemons</h3>
+                    <p class="text-sm text-slate-600 leading-relaxed font-light">Development of background systemd services for device fleet monitoring, local data processing, and cloud synchronization.</p>
+                </div>
+                <div class="p-8 bg-slate-50 border border-slate-200 shadow-sm rounded-xl hover:translate-y-[-5px] transition-all">
+                    <h3 class="font-black mb-4 flex items-center gap-2 uppercase tracking-tighter italic"><i class="fa-solid fa-shield-halved text-blue-600"></i> OS Hardening</h3>
+                    <p class="text-sm text-slate-600 leading-relaxed font-light">Building custom Yocto/Buildroot images, securing network stacks, and optimizing boot times for IoT gateways.</p>
+                </div>
+                <div class="p-8 bg-slate-50 border border-slate-200 shadow-sm rounded-xl hover:translate-y-[-5px] transition-all">
+                    <h3 class="font-black mb-4 flex items-center gap-2 uppercase tracking-tighter italic"><i class="fa-solid fa-scroll text-blue-600"></i> Automation Scripts</h3>
+                    <p class="text-sm text-slate-600 leading-relaxed font-light">Complex Python and Bash scripting for device provisioning, auto-discovery, and self-healing systems.</p>
+                </div>
+            </div>
+
+            <div class="mt-12 bg-slate-900 rounded-xl overflow-hidden shadow-2xl border border-slate-800">
+                <div class="bg-slate-800 px-4 py-2 flex gap-2">
+                    <div class="w-3 h-3 rounded-full bg-red-500"></div>
+                    <div class="w-3 h-3 rounded-full bg-yellow-500"></div>
+                    <div class="w-3 h-3 rounded-full bg-green-500"></div>
+                </div>
+                <div class="p-6 font-mono text-xs text-blue-300">
+                    <div class="mb-1"><span class="text-green-500">root@gateway:</span><span class="text-blue-500">~#</span> systemctl status smart-home-hub</div>
+                    <div class="mb-1">● smart-home-hub.service - Smart Home Core Daemon</div>
+                    <div class="mb-1">&nbsp;&nbsp;&nbsp;Active: active (running) since Tue 2024-05-21 10:14:02 UTC</div>
+                    <div>&nbsp;&nbsp;&nbsp;Main PID: 1284 (python3)</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="software" class="py-24 bg-slate-50 relative overflow-hidden">
+        <div class="section-number">04</div>
+        <div class="max-w-7xl mx-auto px-6">
+            <h2 class="text-3xl font-black mb-16 uppercase italic text-center underline decoration-blue-600 decoration-4 underline-offset-8">Software Ecosystem</h2>
+            <div class="grid lg:grid-cols-2 gap-12">
+                <div class="group bg-white p-10 rounded-2xl shadow-xl border border-slate-100 text-left hover:border-blue-300 transition duration-300">
+                    <div class="w-14 h-14 bg-blue-50 rounded-lg flex items-center justify-center mb-6 text-blue-600 group-hover:bg-blue-600 group-hover:text-white transition duration-300">
+                        <i class="fa-solid fa-mobile-screen text-2xl"></i>
+                    </div>
+                    <h4 class="text-xl font-bold mb-4 italic uppercase tracking-tighter">Mobile Development</h4>
+                    <p class="text-slate-600 mb-6 font-light">Cross-platform (Flutter/React Native) applications for end-users. Real-time controls, scheduling, and scene management.</p>
+                    <div class="font-mono text-[11px] text-blue-500 uppercase flex gap-3">
+                        <span class="bg-blue-50 px-2 py-1 rounded">iOS / Android</span>
+                        <span class="bg-blue-50 px-2 py-1 rounded">WebSocket</span>
+                        <span class="bg-blue-50 px-2 py-1 rounded">MQTT</span>
+                    </div>
+                </div>
+                <div class="group bg-white p-10 rounded-2xl shadow-xl border border-slate-100 text-left hover:border-blue-300 transition duration-300">
+                    <div class="w-14 h-14 bg-blue-50 rounded-lg flex items-center justify-center mb-6 text-blue-600 group-hover:bg-blue-600 group-hover:text-white transition duration-300">
+                        <i class="fa-solid fa-server text-2xl"></i>
+                    </div>
+                    <h4 class="text-xl font-bold mb-4 italic uppercase tracking-tighter">Web & Backend</h4>
+                    <p class="text-slate-600 mb-6 font-light">Cloud orchestration, OTA update servers, and administrative dashboards for device management.</p>
+                    <div class="font-mono text-[11px] text-blue-500 uppercase flex gap-3">
+                        <span class="bg-blue-50 px-2 py-1 rounded">Node.js</span>
+                        <span class="bg-blue-50 px-2 py-1 rounded">Go</span>
+                        <span class="bg-blue-50 px-2 py-1 rounded">AWS IoT</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="uiux" class="py-24 bg-white relative border-y border-slate-100 overflow-hidden">
+        <div class="section-number">05</div>
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="flex flex-col lg:flex-row gap-16 items-center">
+                <div class="lg:w-1/2 relative z-10">
+                    <h2 class="text-3xl font-black mb-8 uppercase italic underline decoration-blue-600 decoration-4 underline-offset-8">UI/UX Design</h2>
+                    <p class="text-lg text-slate-600 leading-relaxed mb-8 font-light">
+                        We design intuitive interfaces for smart home control, inspired by the best industry practices (like <b>i3 Home App</b>). We focus on:
+                    </p>
+                    <div class="space-y-4">
+                        <div class="flex items-center gap-4 bg-slate-50 p-4 rounded-xl border border-slate-200">
+                            <i class="fa-solid fa-bolt-lightning text-yellow-500"></i>
+                            <span class="font-bold text-slate-800 uppercase text-xs tracking-widest">Low-latency visual feedback</span>
+                        </div>
+                        <div class="flex items-center gap-4 bg-slate-50 p-4 rounded-xl border border-slate-200">
+                            <i class="fa-solid fa-layer-group text-blue-500"></i>
+                            <span class="font-bold text-slate-800 uppercase text-xs tracking-widest">Sophisticated scene builders</span>
+                        </div>
+                        <div class="flex items-center gap-4 bg-slate-50 p-4 rounded-xl border border-slate-200">
+                            <i class="fa-solid fa-moon text-purple-500"></i>
+                            <span class="font-bold text-slate-800 uppercase text-xs tracking-widest">Professional dark/light mode</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="lg:w-1/2 w-full flex justify-center">
+                    <div class="glass-card p-4 rounded-[3rem] shadow-2xl border-4 border-white w-full max-w-[320px] relative">
+                        <div class="bg-slate-900 rounded-[2.5rem] p-6 text-white overflow-hidden aspect-[9/18]">
+                            <div class="flex justify-between items-center mb-8">
+                                <div class="text-xs font-bold text-blue-400">i3_home_app</div>
+                                <i class="fa-solid fa-bars-staggered text-xs"></i>
+                            </div>
+                            <div class="mb-8">
+                                <div class="text-[10px] text-slate-400 uppercase tracking-widest">Living Room</div>
+                                <div class="text-3xl font-black italic uppercase">Climate</div>
+                            </div>
+                            <div class="relative flex justify-center mb-10">
+                                <div class="w-32 h-32 rounded-full border-[10px] border-blue-600 flex items-center justify-center">
+                                    <span class="text-2xl font-black">24°</span>
+                                </div>
+                            </div>
+                            <div class="grid grid-cols-2 gap-3">
+                                <div class="bg-slate-800 p-3 rounded-xl border border-slate-700 text-center">
+                                    <i class="fa-solid fa-lightbulb text-yellow-500 mb-1"></i>
+                                    <div class="text-[10px]">Lights</div>
+                                </div>
+                                <div class="bg-slate-800 p-3 rounded-xl border border-slate-700 text-center">
+                                    <i class="fa-solid fa-wind text-blue-400 mb-1"></i>
+                                    <div class="text-[10px]">Air Purify</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="qa" class="py-24 bg-slate-900 text-white relative overflow-hidden">
+        <div class="section-number text-blue-600 opacity-10">06</div>
+        <div class="max-w-7xl mx-auto px-6">
+            <h2 class="text-3xl font-black mb-12 uppercase italic text-center underline decoration-blue-500 decoration-4 underline-offset-8">Industrial QA & Testing</h2>
+            <div class="grid md:grid-cols-2 gap-16 items-center">
+                <div>
+                    <h3 class="text-2xl font-bold mb-6 flex items-center gap-3 italic uppercase tracking-tighter">
+                        <i class="fa-solid fa-vial-circle-check text-blue-500"></i> Custom Testing Stands
+                    </h3>
+                    <p class="text-slate-400 mb-8 font-light leading-relaxed">
+                        We don't just test code; we build the hardware to test the hardware. Our team develops custom testing rigs for:
+                    </p>
+                    <div class="bg-black/50 p-6 rounded-xl border border-slate-700 font-mono text-xs text-green-400 shadow-2xl">
+                        <div class="flex gap-2 mb-2"><span class="text-slate-500">01</span> > [STRESS_TEST] Start relay sequence</div>
+                        <div class="flex gap-2 mb-2"><span class="text-slate-500">02</span> > Loop 8500/10000: <span class="text-green-500 font-bold">STABLE</span></div>
+                        <div class="flex gap-2 mb-2"><span class="text-slate-500">03</span> > Thermal spike simulation: <span class="text-blue-400">PASSED</span></div>
+                        <div class="flex gap-2"><span class="text-slate-500">04</span> > <span class="animate-pulse">_</span></div>
+                    </div>
+                </div>
+                <div class="grid grid-cols-1 gap-6">
+                    <div class="p-6 bg-slate-800/50 rounded-xl border border-slate-700 hover:bg-blue-900/20 transition">
+                        <h4 class="font-bold text-blue-400 mb-2 uppercase tracking-widest text-xs italic">Automated HIL Testing</h4>
+                        <p class="text-[13px] text-slate-400 font-light leading-relaxed">Hardware-in-the-Loop simulation to verify firmware logic before it reaches the end device.</p>
+                    </div>
+                    <div class="p-6 bg-slate-800/50 rounded-xl border border-slate-700 hover:bg-blue-900/20 transition">
+                        <h4 class="font-bold text-blue-400 mb-2 uppercase tracking-widest text-xs italic">App & Cloud Validation</h4>
+                        <p class="text-[13px] text-slate-400 font-light leading-relaxed">Automated end-to-end testing scripts for mobile apps and cloud infrastructure stability.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer id="contact" class="py-24 bg-white text-center relative overflow-hidden">
+        <div class="max-w-4xl mx-auto px-6 relative z-10">
+            <h2 class="text-5xl md:text-6xl font-black mb-8 tracking-tighter uppercase italic">Build Your <br><span class="text-blue-600 underline underline-offset-8">Smart Ecosystem</span> With Us.</h2>
+            <p class="text-slate-500 mb-12 text-xl font-light italic">Available for full-cycle R&D projects.</p>
+            <a href="mailto:office@example.com" class="bg-slate-900 text-white px-12 py-5 font-bold text-xl rounded shadow-2xl hover:bg-blue-600 transition uppercase tracking-widest inline-flex items-center gap-3">
+                <i class="fa-solid fa-envelope"></i> Get a Quote
+            </a>
+
+            <div class="mt-24 grid grid-cols-4 md:grid-cols-7 gap-8 opacity-20">
+                <i class="fa-solid fa-wifi text-2xl"></i>
+                <i class="fa-solid fa-bolt text-2xl"></i>
+                <i class="fa-solid fa-thermometer text-2xl"></i>
+                <i class="fa-solid fa-lock text-2xl"></i>
+                <i class="fa-solid fa-video text-2xl"></i>
+                <i class="fa-solid fa-fan text-2xl"></i>
+                <i class="fa-solid fa-lightbulb text-2xl"></i>
+            </div>
+
+            <div class="mt-12 text-[10px] font-mono text-slate-400 uppercase tracking-widest leading-loose">
+                Hardware Design | Embedded C/C++ | Linux Daemons | Flutter Apps | React Dashboards | HIL Testing | UI/UX
+            </div>
+        </div>
+    </footer>
+
+</body>
+</html>
